@@ -114,6 +114,44 @@ hr.divider{border:none;border-top:0.5px solid var(--border);max-width:1180px;mar
 .modal-body th{background:var(--teal-light);color:var(--teal);padding:8px 10px;text-align:left;font-weight:600}
 .modal-body td{padding:7px 10px;border-bottom:0.5px solid var(--border)}
 
+/* TOURS */
+.tour-jump{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:3rem}
+.tour-jump a{border:1px solid var(--teal-border);color:var(--teal);background:var(--white);text-decoration:none;padding:7px 18px;border-radius:20px;font-size:13.5px;font-weight:500;transition:background 0.2s}
+.tour-jump a:hover{background:var(--teal-light)}
+.tour-group{margin-bottom:3rem;scroll-margin-top:88px}
+.tour-group:last-child{margin-bottom:0}
+.tour-group>h3{font-family:var(--serif);font-size:1.45rem;font-weight:600;line-height:1.3;margin-bottom:0.35rem}
+.tour-intro{color:var(--ink-muted);font-size:15px;margin-bottom:1.25rem}
+.tour-group{padding-top:0.5rem}
+.tour-group+.tour-group{border-top:0.5px solid var(--border);padding-top:3rem}
+.tour-region{font-family:var(--serif);font-size:1.45rem;font-weight:600;color:var(--teal);margin-bottom:1rem}
+.tour-group>h4{font-family:var(--serif);font-weight:600;line-height:1.3;margin-bottom:0.35rem;font-size:1.8rem}
+.tour-split{display:grid;grid-template-columns:minmax(0,400px) minmax(0,1fr);gap:1.5rem;align-items:start}
+.tour-split .tour-photos{--h:125px}
+.tour-collage{background:#faf7f0;border:0.5px solid var(--border);border-radius:10px;padding:clamp(12px,2.2vw,28px);display:grid;grid-template-columns:var(--cols);gap:10px}
+.tour-collage .tour-photo{max-width:none;min-width:0;flex:var(--r) 1 0}
+.tour-collage .tour-photo img{border-radius:3px}
+.tour-pair{display:flex;gap:10px;margin-bottom:10px}
+.tour-pair:last-of-type{margin-bottom:0}
+.tour-collage figcaption{font-family:var(--serif);font-style:italic;font-size:14.5px;line-height:1.4;text-align:center;color:var(--ink-muted);padding-top:10px}
+.tour-video video{display:block;width:100%;height:auto;aspect-ratio:1;border-radius:8px;background:#000}
+.tour-video figcaption{font-size:12.5px;line-height:1.4;padding:6px 2px 0;color:var(--ink-muted)}
+.tour-date{font-size:12px;color:var(--ink-faint);font-weight:500;text-transform:uppercase;letter-spacing:0.5px;margin-bottom:4px}
+.tour-intro{max-width:640px;line-height:1.8;margin-top:10px}
+.tour-chapter{font-family:var(--serif);font-size:1.15rem;font-weight:600;margin:2rem 0 0.25rem}
+.tour-chapter-note{color:var(--ink-muted);font-size:14.5px;margin-bottom:1rem;max-width:640px}
+.tour-photos{--h:165px;display:flex;flex-wrap:wrap;gap:14px}
+.tour-photo{display:flex;flex-direction:column;justify-content:flex-start;align-items:stretch;flex:var(--r) 1 calc(var(--r)*var(--h));max-width:calc(var(--r)*var(--h)*1.6);background:none;border:none;padding:0;font:inherit;text-align:left;cursor:zoom-in;color:var(--ink-muted)}
+.tour-photo img{display:block;width:100%;height:auto;border-radius:8px;transition:opacity 0.2s}
+.tour-photo:hover img{opacity:0.88}
+.tour-photo:focus-visible,.tour-view button:focus-visible{outline:2px solid var(--teal);outline-offset:3px}
+.tour-photo span{display:block;font-size:12.5px;line-height:1.4;padding:6px 2px 0}
+.tour-view{margin:auto;border:none;background:none;padding:0;max-width:94vw;color:#fff;text-align:center}
+.tour-view::backdrop{background:rgba(0,0,0,0.88)}
+.tour-view img{display:block;margin:0 auto;max-width:92vw;max-height:76vh;border-radius:6px}
+.tour-view p{font-size:15px;padding:12px 0}
+.tour-view button{background:rgba(255,255,255,0.14);color:#fff;border:none;border-radius:20px;padding:9px 18px;font:500 14px var(--sans);cursor:pointer;margin:0 4px}
+
 /* GALLERY */
 .gallery-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:1rem}
 .gallery-item{border-radius:8px;overflow:hidden;border:0.5px solid var(--border);aspect-ratio:4/3}
@@ -155,6 +193,17 @@ footer span{color:rgba(255,255,255,0.9);font-weight:500}
   .about-grid,.edu-grid,.contact-grid{grid-template-columns:1fr}
   .nav-links{gap:1rem}
   section{padding:4rem 5%}
+  .tour-split{grid-template-columns:minmax(0,1fr)}
+}
+@media(max-width:640px){
+  nav{flex-direction:column;justify-content:center;gap:6px;height:84px;padding:0 4%}
+  .nav-links{gap:0;width:100%;justify-content:space-between}
+  .nav-links a{font-size:clamp(10.5px,3vw,12.5px);letter-spacing:0}
+  .hero{padding-top:104px}
+  .tour-collage{grid-template-columns:minmax(0,1fr);gap:18px}
+  section{scroll-margin-top:36px}
+  .tour-group{scroll-margin-top:104px}
+  .tour-photos,.tour-split .tour-photos{--h:120px;gap:10px}
 }
 </style>
 </head>
@@ -166,6 +215,7 @@ footer span{color:rgba(255,255,255,0.9);font-weight:500}
     <li><a href="#about">About</a></li>
     <li><a href="#experience">Experience</a></li>
     <li><a href="#blogs">Blogs</a></li>
+    <li><a href="#tours">Tours</a></li>
     <li><a href="#gallery">Gallery</a></li>
     <li><a href="#contact">Contact</a></li>
     <li><a href="#geeta">Geeta</a></li>
@@ -560,6 +610,178 @@ footer span{color:rgba(255,255,255,0.9);font-weight:500}
     </div>
   </div>
 </div>
+
+<hr class="divider">
+
+<!-- TOURS -->
+<section id="tours">
+  <p class="section-label">Travel Diary</p>
+  <h2 class="section-title">Tours</h2>
+  <p class="section-lead">Places I have visited, with notes and photographs from the road.</p>
+  <h3 class="tour-region" id="tours-domestic">Domestic</h3>
+  <div class="tour-jump">
+    <a href="#tours-gujarat">Gujarat</a>
+    <a href="#tours-udaipur">Udaipur</a>
+    <a href="#tours-ranthambore">Ranthambore</a>
+    <a href="#tours-mahakumbh">Mahakumbh Prayagraj</a>
+  </div>
+
+  <div class="tour-group" id="tours-gujarat">
+    <h4>Gujarat</h4>
+    <p class="tour-date">December 2026 &middot; Dwarka, Somnath, Gir National Park</p>
+    <p class="tour-intro">Sea-washed shrines on the Saurashtra coast, the spires of Dwarkadhish and Somnath against a winter sky, gulls by the thousand, and the lions of Gir.</p>
+    <h5 class="tour-chapter">Where the sea meets the shrine</h5>
+    <p class="tour-chapter-note">A Shivling standing on the rocks at the water&#x27;s edge, marigolds and morning offerings as the tide rolls in.</p>
+    <div class="tour-photos">
+      <button type="button" class="tour-photo" style="--r:1.333"><img src="tours/01-33ad19.webp" width="840" height="630" alt="Jal abhishek at the water&#x27;s edge" loading="lazy" loading="lazy" decoding="async"><span>Jal abhishek at the water&#x27;s edge</span></button>
+      <button type="button" class="tour-photo" style="--r:1.333"><img src="tours/02-a8efd9.webp" width="840" height="630" alt="Salt air, soft light" loading="lazy" loading="lazy" decoding="async"><span>Salt air, soft light</span></button>
+      <button type="button" class="tour-photo" style="--r:1.333"><img src="tours/03-80a16b.webp" width="840" height="630" alt="Sisters" loading="lazy" loading="lazy" decoding="async"><span>Sisters</span></button>
+      <button type="button" class="tour-photo" style="--r:1.333"><img src="tours/04-a1459e.webp" width="840" height="630" alt="Marigolds for Mahadev" loading="lazy" loading="lazy" decoding="async"><span>Marigolds for Mahadev</span></button>
+      <button type="button" class="tour-photo" style="--r:1.333"><img src="tours/05-5fad75.webp" width="840" height="630" alt="Low tide over the reef" loading="lazy" loading="lazy" decoding="async"><span>Low tide over the reef</span></button>
+      <button type="button" class="tour-photo" style="--r:0.750"><img src="tours/06-56fea6.webp" width="630" height="840" alt="Lighthouse, temple, shrine" loading="lazy" loading="lazy" decoding="async"><span>Lighthouse, temple, shrine</span></button>
+      <button type="button" class="tour-photo" style="--r:0.750"><img src="tours/07-70332c.webp" width="630" height="840" alt="Sea-side selfie" loading="lazy" loading="lazy" decoding="async"><span>Sea-side selfie</span></button>
+      <button type="button" class="tour-photo" style="--r:1.333"><img src="tours/08-51527d.webp" width="840" height="630" alt="Hind Mahasagar, endlessly blue" loading="lazy" loading="lazy" decoding="async"><span>Hind Mahasagar, endlessly blue</span></button>
+    </div>
+    <h5 class="tour-chapter">Spires, flags &amp; faith</h5>
+    <p class="tour-chapter-note">From Dwarkadhish to Nageshwar to Somnath by the sea: saffron flags snapping in the wind, carved stone glowing at dusk, and the evening aarti lighting up the ghats.</p>
+    <div class="tour-photos">
+      <button type="button" class="tour-photo" style="--r:0.750"><img src="tours/09-f27ed6.webp" width="630" height="840" alt="Shri Dwarkadhish Mandir, Dwarka" loading="lazy" loading="lazy" decoding="async"><span>Shri Dwarkadhish Mandir, Dwarka</span></button>
+      <button type="button" class="tour-photo" style="--r:1.333"><img src="tours/10-18f7ad.webp" width="840" height="630" alt="The great Shiva of Nageshwar, near Dwarka" loading="lazy" loading="lazy" decoding="async"><span>The great Shiva of Nageshwar, near Dwarka</span></button>
+      <button type="button" class="tour-photo" style="--r:1.333"><img src="tours/11-f1a7bc.webp" width="840" height="630" alt="A crimson shikhara" loading="lazy" loading="lazy" decoding="async"><span>A crimson shikhara</span></button>
+      <button type="button" class="tour-photo" style="--r:0.750"><img src="tours/12-9d5cb1.webp" width="630" height="840" alt="In His shadow at Nageshwar" loading="lazy" loading="lazy" decoding="async"><span>In His shadow at Nageshwar</span></button>
+      <button type="button" class="tour-photo" style="--r:0.750"><img src="tours/13-e1ba83.webp" width="630" height="840" alt="Somnath at dusk" loading="lazy" loading="lazy" decoding="async"><span>Somnath at dusk</span></button>
+      <button type="button" class="tour-photo" style="--r:0.750"><img src="tours/14-8f47fe.webp" width="630" height="840" alt="Golden hour at Somnath" loading="lazy" loading="lazy" decoding="async"><span>Golden hour at Somnath</span></button>
+      <button type="button" class="tour-photo" style="--r:0.750"><img src="tours/15-6f999b.webp" width="630" height="840" alt="Darshan done" loading="lazy" loading="lazy" decoding="async"><span>Darshan done</span></button>
+      <button type="button" class="tour-photo" style="--r:1.333"><img src="tours/16-bd2a15.webp" width="840" height="630" alt="Evening aarti on the ghats" loading="lazy" loading="lazy" decoding="async"><span>Evening aarti on the ghats</span></button>
+      <button type="button" class="tour-photo" style="--r:1.333"><img src="tours/17-30c340.webp" width="840" height="630" alt="Gold and glitter" loading="lazy" loading="lazy" decoding="async"><span>Gold and glitter</span></button>
+      <button type="button" class="tour-photo" style="--r:0.750"><img src="tours/18-8f5fac.webp" width="630" height="840" alt="Inside the mandir" loading="lazy" loading="lazy" decoding="async"><span>Inside the mandir</span></button>
+      <button type="button" class="tour-photo" style="--r:0.750"><img src="tours/19-f719b4.webp" width="630" height="840" alt="Flag over the maroon spire" loading="lazy" loading="lazy" decoding="async"><span>Flag over the maroon spire</span></button>
+    </div>
+    <h5 class="tour-chapter">A thousand wings</h5>
+    <p class="tour-chapter-note">Winter brings the gulls — clouds of them, swooping for a snack beside the boat jetty. And quieter waters inland, ringed with green.</p>
+    <div class="tour-photos">
+      <button type="button" class="tour-photo" style="--r:1.333"><img src="tours/20-323c48.webp" width="840" height="630" alt="Gulls in a flurry" loading="lazy" loading="lazy" decoding="async"><span>Gulls in a flurry</span></button>
+      <button type="button" class="tour-photo" style="--r:0.750"><img src="tours/21-01d9a3.webp" width="630" height="840" alt="Photobombed by gulls" loading="lazy" loading="lazy" decoding="async"><span>Photobombed by gulls</span></button>
+      <button type="button" class="tour-photo" style="--r:1.333"><img src="tours/22-cc3c33.webp" width="840" height="630" alt="Sky full of wings" loading="lazy" loading="lazy" decoding="async"><span>Sky full of wings</span></button>
+      <button type="button" class="tour-photo" style="--r:1.333"><img src="tours/23-34d0ea.webp" width="840" height="630" alt="Afloat" loading="lazy" loading="lazy" decoding="async"><span>Afloat</span></button>
+      <button type="button" class="tour-photo" style="--r:1.333"><img src="tours/24-3e11c1.webp" width="840" height="630" alt="A beach day" loading="lazy" loading="lazy" decoding="async"><span>A beach day</span></button>
+      <button type="button" class="tour-photo" style="--r:1.333"><img src="tours/25-ae0eab.webp" width="840" height="630" alt="Still water, wide sky" loading="lazy" loading="lazy" decoding="async"><span>Still water, wide sky</span></button>
+      <button type="button" class="tour-photo" style="--r:1.333"><img src="tours/26-fb4387.webp" width="840" height="630" alt="Ducks on the lake" loading="lazy" loading="lazy" decoding="async"><span>Ducks on the lake</span></button>
+    </div>
+    <h5 class="tour-chapter">Into the wild at Gir</h5>
+    <p class="tour-chapter-note">Open jeeps at dawn, dry teak forest, and then — two maned lions, lazing in the grass as if they owned the place. They do.</p>
+    <div class="tour-photos">
+      <button type="button" class="tour-photo" style="--r:1.333"><img src="tours/27-ecf9b8.webp" width="840" height="630" alt="Asiatic lions — the kings of Gir" loading="lazy" loading="lazy" decoding="async"><span>Asiatic lions — the kings of Gir</span></button>
+      <button type="button" class="tour-photo" style="--r:0.750"><img src="tours/28-ae9c25.webp" width="630" height="840" alt="Ready to roll" loading="lazy" loading="lazy" decoding="async"><span>Ready to roll</span></button>
+      <button type="button" class="tour-photo" style="--r:0.750"><img src="tours/29-59d2da.webp" width="630" height="840" alt="A leopard on the prowl" loading="lazy" loading="lazy" decoding="async"><span>A leopard on the prowl</span></button>
+      <button type="button" class="tour-photo" style="--r:0.750"><img src="tours/30-d77362.webp" width="630" height="840" alt="Spots in the sun" loading="lazy" loading="lazy" decoding="async"><span>Spots in the sun</span></button>
+      <button type="button" class="tour-photo" style="--r:0.750"><img src="tours/31-c13c46.webp" width="630" height="840" alt="Breakfast on the branch" loading="lazy" loading="lazy" decoding="async"><span>Breakfast on the branch</span></button>
+      <button type="button" class="tour-photo" style="--r:0.750"><img src="tours/32-5f3a58.webp" width="630" height="840" alt="The lioness" loading="lazy" loading="lazy" decoding="async"><span>The lioness</span></button>
+      <button type="button" class="tour-photo" style="--r:0.750"><img src="tours/33-f78910.webp" width="630" height="840" alt="Gir National Park &amp; Wildlife Sanctuary gate" loading="lazy" loading="lazy" decoding="async"><span>Gir National Park &amp; Wildlife Sanctuary gate</span></button>
+      <button type="button" class="tour-photo" style="--r:1.333"><img src="tours/34-a2430b.webp" width="840" height="630" alt="A langur keeps watch" loading="lazy" loading="lazy" decoding="async"><span>A langur keeps watch</span></button>
+      <button type="button" class="tour-photo" style="--r:0.750"><img src="tours/35-169420.webp" width="630" height="840" alt="Safari crew" loading="lazy" loading="lazy" decoding="async"><span>Safari crew</span></button>
+      <button type="button" class="tour-photo" style="--r:0.749"><img src="tours/36-44a5e3.webp" width="629" height="840" alt="Front-row seats" loading="lazy" loading="lazy" decoding="async"><span>Front-row seats</span></button>
+      <button type="button" class="tour-photo" style="--r:0.750"><img src="tours/37-290e8e.webp" width="630" height="840" alt="Afternoon nap" loading="lazy" loading="lazy" decoding="async"><span>Afternoon nap</span></button>
+      <button type="button" class="tour-photo" style="--r:0.750"><img src="tours/38-a4ca18.webp" width="630" height="840" alt="Old forest, old trees" loading="lazy" loading="lazy" decoding="async"><span>Old forest, old trees</span></button>
+    </div>
+    <h5 class="tour-chapter">The best part: together</h5>
+    <p class="tour-chapter-note">Tilaks on foreheads, long lunches, slow afternoons by the pool — the moments in between that made the trip.</p>
+    <div class="tour-photos">
+      <button type="button" class="tour-photo" style="--r:0.750"><img src="tours/39-83b73c.webp" width="630" height="840" alt="Somnath tilaks after darshan" loading="lazy" loading="lazy" decoding="async"><span>Somnath tilaks after darshan</span></button>
+      <button type="button" class="tour-photo" style="--r:0.750"><img src="tours/40-778689.webp" width="630" height="840" alt="On the boat" loading="lazy" loading="lazy" decoding="async"><span>On the boat</span></button>
+      <button type="button" class="tour-photo" style="--r:0.750"><img src="tours/41-dc823a.webp" width="630" height="840" alt="Side by side" loading="lazy" loading="lazy" decoding="async"><span>Side by side</span></button>
+      <button type="button" class="tour-photo" style="--r:0.750"><img src="tours/42-027589.webp" width="630" height="840" alt="Lunch is served" loading="lazy" loading="lazy" decoding="async"><span>Lunch is served</span></button>
+      <button type="button" class="tour-photo" style="--r:1.333"><img src="tours/43-0c201a.webp" width="840" height="630" alt="A pool to come home to" loading="lazy" loading="lazy" decoding="async"><span>A pool to come home to</span></button>
+    </div>
+  </div>
+
+  <div class="tour-group" id="tours-udaipur">
+    <h4>Udaipur</h4>
+    <p class="tour-date">April 2026 &middot; City of Lakes</p>
+    <p class="tour-intro">Boat rides on Lake Pichola, the old city by day and by night, Fateh Sagar, and the fountains of Saheliyon ki Bari.</p>
+    <div class="tour-photos">
+      <button type="button" class="tour-photo" style="--r:1.386"><img src="tours/44-a8c8cc.webp" width="805" height="581" alt="City Palace from Lake Pichola" loading="lazy" loading="lazy" decoding="async"><span>City Palace from Lake Pichola</span></button>
+      <button type="button" class="tour-photo" style="--r:1.385"><img src="tours/45-820479.webp" width="745" height="538" alt="Jag Mandir island from the boat" loading="lazy" loading="lazy" decoding="async"><span>Jag Mandir island from the boat</span></button>
+      <button type="button" class="tour-photo" style="--r:0.771"><img src="tours/46-6cce81.webp" width="648" height="840" alt="A passenger on the boat ride" loading="lazy" loading="lazy" decoding="async"><span>A passenger on the boat ride</span></button>
+      <button type="button" class="tour-photo" style="--r:1.382"><img src="tours/47-c06b0b.webp" width="745" height="539" alt="Old city and Mohan Mandir" loading="lazy" loading="lazy" decoding="async"><span>Old city and Mohan Mandir</span></button>
+      <button type="button" class="tour-photo" style="--r:0.777"><img src="tours/48-81cfd4.webp" width="619" height="797" alt="Gangaur Ghat gateway" loading="lazy" loading="lazy" decoding="async"><span>Gangaur Ghat gateway</span></button>
+      <button type="button" class="tour-photo" style="--r:0.774"><img src="tours/49-b86267.webp" width="650" height="840" alt="Jagdish Temple carvings" loading="lazy" loading="lazy" decoding="async"><span>Jagdish Temple carvings</span></button>
+      <button type="button" class="tour-photo" style="--r:1.382"><img src="tours/50-2817d1.webp" width="840" height="608" alt="Sunrise over the old city" loading="lazy" loading="lazy" decoding="async"><span>Sunrise over the old city</span></button>
+      <button type="button" class="tour-photo" style="--r:1.384"><img src="tours/51-6c2593.webp" width="840" height="607" alt="Old city lights on Lake Pichola" loading="lazy" loading="lazy" decoding="async"><span>Old city lights on Lake Pichola</span></button>
+      <button type="button" class="tour-photo" style="--r:0.775"><img src="tours/52-f7f43a.webp" width="651" height="840" alt="Lake Pichola Hotel from the water" loading="lazy" loading="lazy" decoding="async"><span>Lake Pichola Hotel from the water</span></button>
+      <button type="button" class="tour-photo" style="--r:0.775"><img src="tours/53-b12221.webp" width="651" height="840" alt="Inside Lake Pichola Hotel" loading="lazy" loading="lazy" decoding="async"><span>Inside Lake Pichola Hotel</span></button>
+      <button type="button" class="tour-photo" style="--r:1.387"><img src="tours/54-92ef12.webp" width="746" height="538" alt="Lakeside at Lake Pichola Hotel" loading="lazy" loading="lazy" decoding="async"><span>Lakeside at Lake Pichola Hotel</span></button>
+      <button type="button" class="tour-photo" style="--r:0.774"><img src="tours/55-ec8b71.webp" width="650" height="840" alt="Evening at Poppy Restaurant" loading="lazy" loading="lazy" decoding="async"><span>Evening at Poppy Restaurant</span></button>
+      <button type="button" class="tour-photo" style="--r:1.382"><img src="tours/56-d42e59.webp" width="840" height="608" alt="Fateh Sagar and the Monsoon Palace hill" loading="lazy" loading="lazy" decoding="async"><span>Fateh Sagar and the Monsoon Palace hill</span></button>
+      <button type="button" class="tour-photo" style="--r:0.774"><img src="tours/57-924636.webp" width="650" height="840" alt="By the water at Fateh Sagar" loading="lazy" loading="lazy" decoding="async"><span>By the water at Fateh Sagar</span></button>
+      <button type="button" class="tour-photo" style="--r:0.774"><img src="tours/58-206399.webp" width="650" height="840" alt="Together at Fateh Sagar Lake" loading="lazy" loading="lazy" decoding="async"><span>Together at Fateh Sagar Lake</span></button>
+      <button type="button" class="tour-photo" style="--r:0.778"><img src="tours/59-db940a.webp" width="620" height="797" alt="Palm avenue, Saheliyon ki Bari" loading="lazy" loading="lazy" decoding="async"><span>Palm avenue, Saheliyon ki Bari</span></button>
+      <button type="button" class="tour-photo" style="--r:1.384"><img src="tours/60-86490a.webp" width="840" height="607" alt="Fountain pool, Saheliyon ki Bari" loading="lazy" loading="lazy" decoding="async"><span>Fountain pool, Saheliyon ki Bari</span></button>
+    </div>
+  </div>
+
+  <div class="tour-group" id="tours-ranthambore">
+    <h4>Ranthambore</h4>
+    <p class="tour-date">July 2026 &middot; Ranthambore National Park, Rajasthan</p>
+    <p class="tour-intro">A safari under grey skies: a tiger on the track ahead of the jeeps, a peacock in full display, and deer in the forest and at the water.</p>
+    <div class="tour-split">
+      <figure class="tour-video">
+        <video controls muted playsinline preload="none" width="576" height="576" aria-label="Tiger crossing a dry riverbed at Ranthambore" poster="tours/61-3568c9.webp" src="tours/62-090097.mp4"></video>
+        <figcaption>Tiger crossing the dry riverbed (video, 16 seconds, no sound)</figcaption>
+      </figure>
+      <div class="tour-photos">
+      <button type="button" class="tour-photo" style="--r:1.333"><img src="tours/63-ed7e29.webp" width="760" height="570" alt="Tiger crossing the safari track" loading="lazy" loading="lazy" decoding="async"><span>Tiger crossing the safari track</span></button>
+      <button type="button" class="tour-photo" style="--r:1.333"><img src="tours/64-b88e2d.webp" width="760" height="570" alt="All eyes on the tiger ahead" loading="lazy" loading="lazy" decoding="async"><span>All eyes on the tiger ahead</span></button>
+      <button type="button" class="tour-photo" style="--r:0.750"><img src="tours/65-e58036.webp" width="570" height="760" alt="Following at a distance" loading="lazy" loading="lazy" decoding="async"><span>Following at a distance</span></button>
+      <button type="button" class="tour-photo" style="--r:1.333"><img src="tours/66-cf7dc8.webp" width="760" height="570" alt="Chital in the shade" loading="lazy" loading="lazy" decoding="async"><span>Chital in the shade</span></button>
+      <button type="button" class="tour-photo" style="--r:1.333"><img src="tours/67-ce65ea.webp" width="760" height="570" alt="Peacock in full display" loading="lazy" loading="lazy" decoding="async"><span>Peacock in full display</span></button>
+      <button type="button" class="tour-photo" style="--r:1.333"><img src="tours/68-bf57c8.webp" width="760" height="570" alt="Mid-dance" loading="lazy" loading="lazy" decoding="async"><span>Mid-dance</span></button>
+      <button type="button" class="tour-photo" style="--r:1.333"><img src="tours/69-01c52c.webp" width="760" height="570" alt="Sambar in the pool" loading="lazy" loading="lazy" decoding="async"><span>Sambar in the pool</span></button>
+      <button type="button" class="tour-photo" style="--r:1.333"><img src="tours/70-3dff48.webp" width="760" height="570" alt="Ankle-deep" loading="lazy" loading="lazy" decoding="async"><span>Ankle-deep</span></button>
+      <button type="button" class="tour-photo" style="--r:1.333"><img src="tours/71-c5687b.webp" width="760" height="570" alt="Dry riverbed" loading="lazy" loading="lazy" decoding="async"><span>Dry riverbed</span></button>
+      <button type="button" class="tour-photo" style="--r:1.333"><img src="tours/72-4ff20d.webp" width="760" height="570" alt="Forest from the jeep" loading="lazy" loading="lazy" decoding="async"><span>Forest from the jeep</span></button>
+      </div>
+    </div>
+  </div>
+
+  <div class="tour-group" id="tours-mahakumbh">
+    <h4>Mahakumbh Prayagraj Feb 2025</h4>
+    <p class="tour-date">18&ndash;19 February 2025 &middot; Prayagraj, Uttar Pradesh</p>
+    <p class="tour-intro">Snan at the Sangam during the Mahakumbh, and a visit to Guddo's house the next day.</p>
+    <div class="tour-collage" style="--cols:minmax(0,1.6313fr) minmax(0,1fr)">
+      <figure>
+      <button type="button" class="tour-photo" style="--r:1.333"><img src="tours/73-8c2ea6.webp" width="1200" height="900" alt="Sangam Snan, 18 February 2025" loading="lazy" loading="lazy" decoding="async"></button>
+      <figcaption>Sangam Snan, 18 February 2025</figcaption></figure>
+      <figure>
+      <div class="tour-pair">
+      <button type="button" class="tour-photo" style="--r:0.693"><img src="tours/74-b3a0c8.webp" width="624" height="900" alt="At Guddo&#x27;s house, 19 February 2025" loading="lazy" loading="lazy" decoding="async"></button>
+      <button type="button" class="tour-photo" style="--r:0.828"><img src="tours/75-77a156.webp" width="745" height="900" alt="At Guddo&#x27;s house, 19 February 2025" loading="lazy" loading="lazy" decoding="async"></button>
+      </div>
+      <div class="tour-pair">
+      <button type="button" class="tour-photo" style="--r:0.912"><img src="tours/76-ea82f4.webp" width="821" height="900" alt="At Guddo&#x27;s house, 19 February 2025" loading="lazy" loading="lazy" decoding="async"></button>
+      <button type="button" class="tour-photo" style="--r:0.834"><img src="tours/77-da29f2.webp" width="751" height="900" alt="At Guddo&#x27;s house, 19 February 2025" loading="lazy" loading="lazy" decoding="async"></button>
+      </div>
+      <figcaption>At Guddo&#x27;s house, 19 February 2025</figcaption></figure>
+    </div>
+  </div>
+
+  <dialog class="tour-view" id="tour-view" aria-label="Photo viewer">
+    <img alt=""><p></p>
+    <button type="button" data-step="-1">&larr; Previous</button><button type="button" data-step="0">Close</button><button type="button" data-step="1">Next &rarr;</button>
+  </dialog>
+  <script>
+  (function(){
+    var v=document.getElementById('tour-view'),all=[],at=0;
+    function show(i){at=(i+all.length)%all.length;var m=all[at].querySelector('img'),o=v.querySelector('img');o.src=m.src;o.alt=m.alt;v.querySelector('p').textContent=m.alt+'  ('+(at+1)+' of '+all.length+')';}
+    document.querySelectorAll('.tour-group').forEach(function(g){
+      var ps=Array.from(g.querySelectorAll('.tour-photo'));
+      ps.forEach(function(p,i){p.onclick=function(){all=ps;show(i);v.showModal();};});
+    });
+    v.onclick=function(ev){var s=ev.target.dataset.step;if(ev.target===v||s==='0')v.close();else if(s)show(at+ +s);};
+    v.onkeydown=function(ev){if(ev.key==='ArrowRight')show(at+1);if(ev.key==='ArrowLeft')show(at-1);};
+  })();
+  </script>
+</section>
 
 <hr class="divider">
 
